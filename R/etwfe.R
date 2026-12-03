@@ -383,6 +383,9 @@ etwfe = function(
       "both be identified.\n"
     )
   }
+  if (negbin && fe == "vs") {
+    stop("`fe = \"vs\"` is not supported with `family = \"negbin\"`.\n")
+  }
   if (negbin && !is.null(list(...)[["weights"]])) {
     stop(
       "`weights` are not supported with `family = \"negbin\"`, since ",
@@ -712,9 +715,6 @@ etwfe = function(
   if (is.null(family)) {
     est = feols(Fml, data = data, notes = FALSE, ...)
   } else if (negbin) {
-    if (fe == "vs") {
-      stop("`fe = \"vs\"` is not supported with `family =\"negbin\"`.\n")
-    }
     est = fenegbin(Fml, data = data, notes = FALSE, ...)
   } else {
     est = feglm(Fml, data = data, notes = FALSE, family = family, ...)
