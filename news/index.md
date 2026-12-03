@@ -106,6 +106,30 @@
 
 ### Bug fixes
 
+- `etwfe(..., family = "negbin")` now works, as documented. Previously,
+  it errored because
+  [`fixest::feglm()`](https://lrberge.github.io/fixest/reference/feglm.html)
+  has no `"negbin"` family. Negative binomial models are now estimated
+  with
+  [`fixest::fenegbin()`](https://lrberge.github.io/fixest/reference/femlm.html),
+  which estimates the dispersion parameter (theta) jointly with the
+  treatment effects. Since
+  [`fenegbin()`](https://lrberge.github.io/fixest/reference/femlm.html)
+  cannot drop collinear terms, the treatment cells are built from a
+  helper cohort variable, so that their coefficients are labelled
+  `.Dtreat:.<gvar>::<g>:<tvar>::<t>`. For these models,
+  [`emfx()`](https://grantmcdermott.com/etwfe/reference/emfx.md) falls
+  back to the model’s (conditional) variance-covariance matrix with a
+  warning, and `weights` are not supported.
+  ([\#63](https://github.com/grantmcdermott/etwfe/issues/63),
+  [\#93](https://github.com/grantmcdermott/etwfe/issues/93))
+
+- [`etwfe()`](https://grantmcdermott.com/etwfe/reference/etwfe.md) no
+  longer errors when `family` is a family object (e.g.,
+  [`poisson()`](https://rdrr.io/r/stats/family.html) or
+  `MASS::negative.binomial(theta = 1)`) and `fe` is left at its default.
+  ([\#93](https://github.com/grantmcdermott/etwfe/issues/93))
+
 - [`plot.emfx()`](https://grantmcdermott.com/etwfe/reference/plot.emfx.md)
   no longer errors for objects without standard errors (e.g.,
   `emfx(..., vcov = FALSE)`), and plots point estimates only instead.

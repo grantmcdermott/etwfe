@@ -469,7 +469,7 @@ modelsummary(
 | \+ p \< 0.1, \* p \< 0.05, \*\* p \< 0.01, \*\*\* p \< 0.001 |  |  |
 | Std. errors are clustered at the county level |  |  |
 
-Event study {#tinytable_ya2psifzpcqp6j9rbx40 .table .tinytable
+Event study {#tinytable_swbxnq560amogot2s166 .table .tinytable
 style="width: auto; margin-left: auto; margin-right: auto;"
 quarto-disable-processing="true"}
 
@@ -600,7 +600,7 @@ modelsummary(
 |     | (0.035)    | (0.026) |
 
 Comparing the ATT on GLS and non-GLS counties
-{#tinytable_4hngy9kuetvkoq0ilix8 .table .tinytable
+{#tinytable_8r3bd8ru1wmz42aiih4e .table .tinytable
 style="width: auto; margin-left: auto; margin-right: auto;"
 quarto-disable-processing="true"}
 
@@ -928,7 +928,7 @@ of an estimated model to see for yourself.
 mod$fml_all
 #> $linear
 #> lemp ~ .Dtreat:i(first.treat, i.year, ref = 0, ref2 = 2003)/lpop_dm
-#> <environment: 0x63f2a71e22e0>
+#> <environment: 0x5bea87f9eda8>
 #> 
 #> $fixef
 #> ~first.treat + first.treat[[lpop]] + year + year[[lpop]]

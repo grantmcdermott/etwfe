@@ -237,7 +237,10 @@ standard errors for compressed data, e.g. <code>vcov = "unconditional"</code>, i
 error.)</p></li>
 <li><p>Multiway or interacted clustering (e.g., <code>vcov = ~countyreal + year</code>),
 which <code>vcovUnconditional</code> does not support.</p></li>
-</ul><p>A warning is triggered in both cases.</p>
+<li><p>Negative binomial models (<code>etwfe(..., family = "negbin")</code>), since
+<code><a href="https://lrberge.github.io/fixest/reference/femlm.html" class="external-link">fixest::fenegbin()</a></code> does not provide the <code>bread()</code> method that
+<code>vcovUnconditional</code> requires.</p></li>
+</ul><p>A warning is triggered in all cases.</p>
 <p>Users can override the default by passing their own <code>vcov</code> argument, e.g.
 <code>vcov = TRUE</code> to recover the model's conditional standard errors (the
 default behaviour prior to <strong>etwfe</strong> v0.7.0), or

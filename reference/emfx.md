@@ -230,7 +230,12 @@ own (conditional) variance-covariance matrix, are as follows:
 - Multiway or interacted clustering (e.g., `vcov = ~countyreal + year`),
   which `vcovUnconditional` does not support.
 
-A warning is triggered in both cases.
+- Negative binomial models (`etwfe(..., family = "negbin")`), since
+  [`fixest::fenegbin()`](https://lrberge.github.io/fixest/reference/femlm.html)
+  does not provide the `bread()` method that `vcovUnconditional`
+  requires.
+
+A warning is triggered in all cases.
 
 Users can override the default by passing their own `vcov` argument,
 e.g. `vcov = TRUE` to recover the model's conditional standard errors

@@ -8,8 +8,10 @@ model formulae. Computation is passed on to the
 [`feols`](https://lrberge.github.io/fixest/reference/feols.html)
 (linear) /
 [`feglm`](https://lrberge.github.io/fixest/reference/feglm.html)
-(nonlinear) functions from the **fixest** package. `etwfe` should be
-paired with its companion
+(nonlinear) /
+[`fixest::fenegbin()`](https://lrberge.github.io/fixest/reference/femlm.html)
+(negative binomial) functions from the **fixest** package. `etwfe`
+should be paired with its companion
 [`emfx`](https://grantmcdermott.com/etwfe/reference/emfx.md) function.
 
 ## Usage
@@ -120,16 +122,26 @@ etwfe(
   fixed-effects. (See:
   https://github.com/vincentarelbundock/marginaleffects/issues/1487)
   Please note that the primary treatment parameters of interest should
-  remain unchanged regardless of `fe` argument choice.
+  remain unchanged regardless of `fe` argument choice. Also note that
+  `"vs"` is not available for `family = "negbin"`.
 
 - family:
 
   Which [`family`](https://rdrr.io/r/stats/family.html) to use for the
   estimation. Defaults to NULL, in which case
   [`fixest::feols`](https://lrberge.github.io/fixest/reference/feols.html)
-  is used. Otherwise passed to
+  is used. `"negbin"` estimates a negative binomial model with
+  [`fixest::fenegbin`](https://lrberge.github.io/fixest/reference/femlm.html),
+  which estimates the dispersion parameter (theta) jointly with the
+  other coefficients. This option does not support `weights` or
+  `fe = "vs"`, and labels the treatment coefficients with a helper
+  cohort variable named after `gvar` (e.g.,
+  `.Dtreat:.first_treated::2004:year::2004`). All other entries are
+  passed to
   [`fixest::feglm`](https://lrberge.github.io/fixest/reference/feglm.html),
-  so that valid entries include "logit", "poisson", and "negbin". Note
+  so that valid entries include strings like "logit" and "poisson", or
+  family objects like [`poisson()`](https://rdrr.io/r/stats/family.html)
+  and `MASS::negative.binomial(theta = 1)` (for a known theta). Note
   that if a non-NULL family entry is detected, `ivar` will automatically
   be set to NULL.
 
@@ -150,7 +162,9 @@ etwfe(
   Additional arguments passed to
   [`fixest::feols`](https://lrberge.github.io/fixest/reference/feols.html)
   (or
-  [`fixest::feglm`](https://lrberge.github.io/fixest/reference/feglm.html)).
+  [`fixest::feglm`](https://lrberge.github.io/fixest/reference/feglm.html)
+  /
+  [`fixest::fenegbin`](https://lrberge.github.io/fixest/reference/femlm.html)).
   The most common example would be a `vcov` argument. Note that
   incomplete cases are dropped before any controls (or `xvar`) are
   demeaned, but only for variables in `fml`, the `gvar`, `tvar`, `ivar`
@@ -248,7 +262,8 @@ Available: https://doi.org/10.2139/ssrn.7530698
 ## See also
 
 [`fixest::feols()`](https://lrberge.github.io/fixest/reference/feols.html),
-[`fixest::feglm()`](https://lrberge.github.io/fixest/reference/feglm.html)
+[`fixest::feglm()`](https://lrberge.github.io/fixest/reference/feglm.html),
+[`fixest::fenegbin()`](https://lrberge.github.io/fixest/reference/femlm.html)
 which power the underlying estimation routines.
 [`emfx`](https://grantmcdermott.com/etwfe/reference/emfx.md) is a
 companion function that handles post-estimation aggregation to extract
