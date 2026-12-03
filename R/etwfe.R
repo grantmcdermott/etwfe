@@ -713,7 +713,7 @@ etwfe = function(
     est = feols(Fml, data = data, notes = FALSE, ...)
   } else if (negbin) {
     if (fe == "vs") {
-      stop("`fe = \"vs\"` is not supported with `family =\"negbin\"`.\n")
+      stop("`fe = \"vs\"` is not supported with `family = \"negbin\"`.\n")
     }
     est = fenegbin(Fml, data = data, notes = FALSE, ...)
   } else {
