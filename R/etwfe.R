@@ -51,6 +51,8 @@
 #'   group takes an unusual value.
 #' @param cgroup What control group do you wish to use for estimating treatment
 #'   effects. Either "notyet" treated (the default) or "never" treated.
+#'   With "never", the reference period of each cohort is the last one observed
+#'   before treatment.
 #' @param fe What category of fixed effects should be used? One of either `"vs"`
 #'   (varying slopes), `"feo"` (fixed effects only), or `"none"` (no fixed
 #'   effects whatsoever). If left as `NULL` (i.e., no explicit choice) then
@@ -547,11 +549,18 @@ etwfe = function(
   } else {
     ## Placeholder .Dtreat for never treated group
     # data[[".Dtreat"]] = TRUE
-    ## Force reference group to be the year before treatment if cgroup == "never"
-    data[[".Dtreat"]] = data[[tvar]] != data[[gvar]] - 1L
+    ## Force reference period to be the last one before treatment if cgroup ==
+    ## "never". This isn't necessarily g - 1, e.g. for biennial data.
+    tbase = data[[gvar]] - 1L
+    pre = data[[tvar]] < data[[gvar]] & data[[gvar]] != gref
+    for (g in unique(data[[gvar]][pre])) {
+      in_g = data[[gvar]] == g
+      tbase[in_g] = max(data[[tvar]][in_g & pre])
+    }
+    data[[".Dtreat"]] = data[[tvar]] != tbase
     if (!is.null(wvar)) {
       ## Binary pre-treatment (leads) and dose-scaled post-treatment (lags) cells
-      data[[".Dpre"]] = data[[tvar]] <= data[[gvar]] - 2 & data[[gvar]] != gref
+      data[[".Dpre"]] = pre & data[[".Dtreat"]]
       data[[".Dpost"]] = data[[tvar]] >= data[[gvar]] & data[[gvar]] != gref
     }
   }
