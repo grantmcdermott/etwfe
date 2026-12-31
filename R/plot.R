@@ -72,7 +72,8 @@ plot.emfx = function(
   }
   # catch for ribbon plots
   if (has_ci && byvar=="event" && type=="ribbon") {
-    idx = which(x$event == -1)
+    # reference period(s): fixed at zero, so no confidence interval
+    idx = which(x$event < 0 & is.na(x$conf.low))
     x$conf.low[idx] = x$conf.high[idx] = x$estimate[idx]
   }
   xlab = ylab = main = NULL

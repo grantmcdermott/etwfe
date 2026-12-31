@@ -70,7 +70,9 @@ explicit reference value can be useful/necessary if the desired control
 group takes an unusual value.}
 
 \item{cgroup}{What control group do you wish to use for estimating treatment
-effects. Either "notyet" treated (the default) or "never" treated.}
+effects. Either "notyet" treated (the default) or "never" treated.
+With "never", the reference period of each cohort is the last one observed
+before treatment.}
 
 \item{fe}{What category of fixed effects should be used? One of either \code{"vs"}
 (varying slopes), \code{"feo"} (fixed effects only), or \code{"none"} (no fixed

@@ -84,8 +84,8 @@ pretrends = function(x, interactions = FALSE, ...) {
     nms = cf[startsWith(cf, paste0(a$gvar, "::")) & endsWith(cf, paste0(":", a$tvar))]
   } else if (a$cgroup == "never") {
     ## Treatment cells: "<lead>:<gvar>::<g>:<tvar>::<t>[:<nested covariate>]".
-    ## Leads are the cells with t < g (each cohort's base period, g - 1, is
-    ## already omitted from the model).
+    ## Leads are the cells with t < g (each cohort's base period, i.e. the
+    ## last one before g, is already omitted from the model).
     lead = paste0(
       if (is.null(a$wvar)) ".Dtreat" else ".Dpre", ":",
       if (identical(x$method, "fenegbin")) ".", # helper cohort column, see etwfe()

@@ -109,6 +109,14 @@
   the panel and warns about the ambiguity. Previously, it always preferred the
   value above the range, which could mistake late-treated units for the
   never-treated group. Thanks to @umor for the report and fix. (#89)
+- `etwfe(..., cgroup = "never")` now uses each cohort's last observed
+  pre-treatment period as its reference period. Previously, this was hard-coded
+  as the period `g - 1`. If that period didn't exist in the data (e.g., biennial
+  surveys, or panels with a missing year), a post-treatment period was silently
+  dropped as the reference instead, yielding incorrect ATTs and event studies.
+  For periods with fractional steps (e.g., quarters coded as 2004.25), the
+  reference moves from the same quarter of the previous year to the last quarter
+  before treatment.
 - `etwfe()` now warns if any cohort has no pre-treatment observations. Their
   effects are not identified from within-cohort variation, but are still
   included in aggregated ATTs. (#89)
